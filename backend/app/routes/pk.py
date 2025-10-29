@@ -15,7 +15,7 @@ bp = Blueprint('pk', __name__)
 @jwt_required()
 def create_match():
     """创建PK对战"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     data = request.get_json() or {}
     
     match = PKMatch(
@@ -38,7 +38,7 @@ def create_match():
 @jwt_required()
 def join_match(match_id):
     """加入PK对战"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     
     match = PKMatch.query.get(match_id)
     if not match:
@@ -66,7 +66,7 @@ def join_match(match_id):
 @jwt_required()
 def random_match():
     """随机匹配对手"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     
     # 查找等待中的匹配（排除自己创建的）
     available_match = PKMatch.query.filter(
@@ -138,7 +138,7 @@ def get_match_words(match_id):
 @jwt_required()
 def submit_answer(match_id):
     """提交答案"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     data = request.get_json()
     
     match = PKMatch.query.get(match_id)
@@ -176,7 +176,7 @@ def submit_answer(match_id):
 @jwt_required()
 def finish_match(match_id):
     """结束对战"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     
     match = PKMatch.query.get(match_id)
     if not match:
@@ -227,7 +227,7 @@ def finish_match(match_id):
 @jwt_required()
 def get_match_history():
     """获取对战历史"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     
     page = request.args.get('page', 1, type=int)
     per_page = request.args.get('per_page', 10, type=int)

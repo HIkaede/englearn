@@ -13,7 +13,7 @@ bp = Blueprint('checkin', __name__)
 @jwt_required()
 def checkin():
     """每日打卡"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     user = User.query.get(user_id)
     
     if not user:
@@ -71,7 +71,7 @@ def checkin():
 @jwt_required()
 def get_today_checkin():
     """获取今日打卡状态"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     today = date.today()
     
     checkin_record = CheckIn.query.filter_by(
@@ -95,7 +95,7 @@ def get_today_checkin():
 @jwt_required()
 def get_checkin_history():
     """获取打卡历史"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     
     page = request.args.get('page', 1, type=int)
     per_page = request.args.get('per_page', 30, type=int)
@@ -119,7 +119,7 @@ def get_checkin_history():
 @jwt_required()
 def get_checkin_stats():
     """获取打卡统计"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     user = User.query.get(user_id)
     
     if not user:
@@ -163,7 +163,7 @@ def get_checkin_stats():
 @jwt_required()
 def get_checkin_calendar(year, month):
     """获取指定月份的打卡日历"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     
     # 获取指定月份的所有打卡记录
     first_day = date(year, month, 1)

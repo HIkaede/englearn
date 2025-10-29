@@ -36,8 +36,8 @@ def register():
     db.session.commit()
     
     # 生成token
-    access_token = create_access_token(identity=user.id)
-    refresh_token = create_refresh_token(identity=user.id)
+    access_token = create_access_token(identity=str(user.id))
+    refresh_token = create_refresh_token(identity=str(user.id))
     
     return jsonify({
         'message': 'User registered successfully',
@@ -62,8 +62,8 @@ def login():
         return jsonify({'error': 'Invalid username or password'}), 401
     
     # 生成token
-    access_token = create_access_token(identity=user.id)
-    refresh_token = create_refresh_token(identity=user.id)
+    access_token = create_access_token(identity=str(user.id))
+    refresh_token = create_refresh_token(identity=str(user.id))
     
     return jsonify({
         'message': 'Login successful',
@@ -77,7 +77,7 @@ def login():
 @jwt_required()
 def get_profile():
     """获取用户信息"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     user = User.query.get(user_id)
     
     if not user:
@@ -90,7 +90,7 @@ def get_profile():
 @jwt_required()
 def update_profile():
     """更新用户信息"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     user = User.query.get(user_id)
     
     if not user:
@@ -128,7 +128,7 @@ def update_profile():
 @jwt_required()
 def change_password():
     """修改密码"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     user = User.query.get(user_id)
     
     if not user:

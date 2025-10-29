@@ -12,7 +12,7 @@ bp = Blueprint('review', __name__)
 @jwt_required()
 def submit_review():
     """提交复习结果"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     data = request.get_json()
     
     word_id = data.get('word_id')
@@ -97,7 +97,7 @@ def submit_review():
 @jwt_required()
 def get_review_schedule():
     """获取复习计划"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     
     # 获取未完成的复习计划
     schedules = ReviewSchedule.query.filter_by(
@@ -115,7 +115,7 @@ def get_review_schedule():
 @jwt_required()
 def get_today_review():
     """获取今日复习任务"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     today = datetime.utcnow().date()
     
     # 获取今日及之前未完成的复习
@@ -136,7 +136,7 @@ def get_today_review():
 @jwt_required()
 def get_review_history():
     """获取复习历史"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     
     page = request.args.get('page', 1, type=int)
     per_page = request.args.get('per_page', 20, type=int)

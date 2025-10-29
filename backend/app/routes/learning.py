@@ -16,7 +16,7 @@ bp = Blueprint('learning', __name__)
 def get_today_words():
     """获取今日学习任务"""
     try:
-        user_id = get_jwt_identity()
+        user_id = int(get_jwt_identity())
         user = User.query.get(user_id)
         
         if not user:
@@ -57,7 +57,7 @@ def get_today_words():
 @jwt_required()
 def learn_word():
     """学习新单词"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     data = request.get_json()
     
     word_id = data.get('word_id')
@@ -116,7 +116,7 @@ def learn_word():
 @jwt_required()
 def get_learning_records():
     """获取学习记录"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     
     page = request.args.get('page', 1, type=int)
     per_page = request.args.get('per_page', 20, type=int)
@@ -147,7 +147,7 @@ def get_learning_records():
 def get_learning_stats():
     """获取学习统计"""
     try:
-        user_id = get_jwt_identity()
+        user_id = int(get_jwt_identity())
         user = User.query.get(user_id)
         
         if not user:

@@ -41,7 +41,7 @@ def get_posts():
 @jwt_required()
 def create_post():
     """创建帖子"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     data = request.get_json()
     
     if not data.get('title') or not data.get('content'):
@@ -85,7 +85,7 @@ def get_post(post_id):
 @jwt_required()
 def update_post(post_id):
     """更新帖子"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     post = Post.query.get(post_id)
     
     if not post:
@@ -116,7 +116,7 @@ def update_post(post_id):
 @jwt_required()
 def delete_post(post_id):
     """删除帖子"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     post = Post.query.get(post_id)
     
     if not post:
@@ -153,7 +153,7 @@ def like_post(post_id):
 @jwt_required()
 def create_comment(post_id):
     """创建评论"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     post = Post.query.get(post_id)
     
     if not post:
@@ -191,7 +191,7 @@ def create_comment(post_id):
 @jwt_required()
 def update_comment(comment_id):
     """更新评论"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     comment = Comment.query.get(comment_id)
     
     if not comment:
@@ -218,7 +218,7 @@ def update_comment(comment_id):
 @jwt_required()
 def delete_comment(comment_id):
     """删除评论"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     comment = Comment.query.get(comment_id)
     
     if not comment:
