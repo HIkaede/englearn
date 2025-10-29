@@ -22,7 +22,8 @@
       </el-card>
 
       <el-card class="posts-card">
-        <el-table :data="posts" style="width: 100%" @row-click="goToPost">
+        <div class="table-wrapper">
+          <el-table :data="posts" :border="false" style="width: 100%" @row-click="goToPost">
           <el-table-column label="标题" min-width="300">
             <template #default="{ row }">
               <div class="post-title">
@@ -52,7 +53,8 @@
               {{ formatTime(row.created_at) }}
             </template>
           </el-table-column>
-        </el-table>
+          </el-table>
+        </div>
 
         <el-pagination
           v-model:current-page="currentPage"
@@ -207,37 +209,55 @@ onMounted(() => {
 <style scoped>
 .forum-container {
   min-height: 100vh;
-  background: #f5f7fa;
-  padding: 20px;
+  background: linear-gradient(150deg, rgba(102, 126, 234, 0.08), rgba(118, 75, 162, 0.08));
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
 }
 
 .back-btn {
-  margin-bottom: 20px;
+  align-self: flex-start;
+  margin-bottom: 24px;
 }
 
 .forum-content {
-  max-width: 1200px;
+  width: min(100%, 1200px);
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.header-card {
-  margin-bottom: 20px;
+.header-card,
+.posts-card {
+  border-radius: var(--card-radius);
+  border: none;
+  box-shadow: 0 22px 48px rgba(102, 126, 234, 0.12);
 }
 
 .forum-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+  gap: 16px;
 }
 
 .forum-header h2 {
   margin: 0;
-  color: #333;
+  color: #1f2937;
 }
 
 .posts-card {
-  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 14px;
 }
 
 .post-title {
@@ -248,11 +268,12 @@ onMounted(() => {
 
 .title-text {
   cursor: pointer;
-  color: #333;
+  color: #1f2937;
+  font-weight: 500;
 }
 
 .title-text:hover {
-  color: #409EFF;
+  color: var(--brand-primary);
 }
 
 .author-info {
@@ -261,12 +282,41 @@ onMounted(() => {
   gap: 8px;
 }
 
+:deep(.el-table) {
+  min-width: 720px;
+}
+
 :deep(.el-table__row) {
   cursor: pointer;
 }
 
 :deep(.el-table__row:hover) {
-  background: #f5f7fa;
+  background: rgba(102, 126, 234, 0.08);
+}
+
+.posts-card :deep(.el-pagination) {
+  padding: 8px 0;
+}
+
+@media (max-width: 768px) {
+  .forum-container {
+    padding: 22px 18px;
+  }
+
+  .forum-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .table-wrapper {
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .forum-container {
+    padding: 18px 14px;
+  }
 }
 </style>
 

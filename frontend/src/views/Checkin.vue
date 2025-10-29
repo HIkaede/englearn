@@ -63,7 +63,7 @@
 
       <!-- 统计卡片 -->
       <el-row :gutter="20" class="stats-row">
-        <el-col :span="6">
+        <el-col :xs="24" :sm="12" :lg="6">
           <el-card>
             <el-statistic title="总打卡天数" :value="stats.total_days">
               <template #prefix>
@@ -72,7 +72,7 @@
             </el-statistic>
           </el-card>
         </el-col>
-        <el-col :span="6">
+        <el-col :xs="24" :sm="12" :lg="6">
           <el-card>
             <el-statistic title="连续打卡" :value="stats.continuous_days">
               <template #prefix>
@@ -82,7 +82,7 @@
             </el-statistic>
           </el-card>
         </el-col>
-        <el-col :span="6">
+        <el-col :xs="24" :sm="12" :lg="6">
           <el-card>
             <el-statistic title="本月打卡" :value="stats.month_checkins">
               <template #prefix>
@@ -92,7 +92,7 @@
             </el-statistic>
           </el-card>
         </el-col>
-        <el-col :span="6">
+        <el-col :xs="24" :sm="12" :lg="6">
           <el-card>
             <el-statistic title="总学习时长" :value="Math.round(stats.total_duration / 60)">
               <template #prefix>
@@ -117,14 +117,16 @@
           </div>
         </template>
         
-        <el-calendar v-model="calendarDate">
-          <template #date-cell="{ data }">
-            <div class="calendar-day" :class="{ 'checked-in': isCheckedIn(data.day) }">
-              <span>{{ data.day.split('-').slice(2).join('-') }}</span>
-              <el-icon v-if="isCheckedIn(data.day)" class="check-icon"><CircleCheck /></el-icon>
-            </div>
-          </template>
-        </el-calendar>
+        <div class="calendar-wrapper">
+          <el-calendar v-model="calendarDate">
+            <template #date-cell="{ data }">
+              <div class="calendar-day" :class="{ 'checked-in': isCheckedIn(data.day) }">
+                <span>{{ data.day.split('-').slice(2).join('-') }}</span>
+                <el-icon v-if="isCheckedIn(data.day)" class="check-icon"><CircleCheck /></el-icon>
+              </div>
+            </template>
+          </el-calendar>
+        </div>
       </el-card>
     </div>
   </div>
@@ -233,69 +235,143 @@ onMounted(async () => {
 <style scoped>
 .checkin-container {
   min-height: 100vh;
-  background: #f5f7fa;
-  padding: 20px;
+  background: linear-gradient(155deg, rgba(102, 126, 234, 0.08), rgba(118, 75, 162, 0.08));
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
 }
 
 .back-btn {
-  margin-bottom: 20px;
+  align-self: flex-start;
+  margin-bottom: 24px;
 }
 
 .checkin-content {
-  max-width: 1200px;
+  width: min(100%, 1200px);
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
 }
 
-.checkin-card {
-  margin-bottom: 20px;
+.checkin-card,
+.calendar-card {
+  border-radius: var(--card-radius);
+  border: none;
+  box-shadow: 0 22px 45px rgba(102, 126, 234, 0.12);
 }
 
 .card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
 }
 
-.checkin-form {
-  padding: 20px 0;
-}
-
+.checkin-form,
 .checkin-info {
-  padding: 20px 0;
-}
-
-.stats-row {
-  margin-bottom: 20px;
-}
-
-.calendar-card {
-  margin-bottom: 20px;
+  padding: 28px 0;
 }
 
 .month-selector {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 18px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.stats-row {
+  margin: 0;
+}
+
+.stats-row :deep(.el-col) {
+  margin-bottom: 16px;
+}
+
+.calendar-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .calendar-day {
   position: relative;
-  height: 100%;
+  min-height: 78px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  border-radius: 12px;
+  transition: background var(--transition-base), transform var(--transition-base);
+}
+
+.calendar-day:hover {
+  transform: translateY(-2px);
 }
 
 .calendar-day.checked-in {
-  background: #f0f9ff;
-  border-radius: 8px;
+  background: rgba(102, 126, 234, 0.16);
 }
 
 .check-icon {
-  color: #67C23A;
-  font-size: 20px;
-  margin-top: 5px;
+  color: #22c55e;
+  font-size: 18px;
+  margin-top: 6px;
+}
+
+@media (max-width: 1024px) {
+  .checkin-container {
+    padding: 24px 20px;
+  }
+
+  .month-selector {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .checkin-container {
+    padding: 20px 18px;
+  }
+
+  .checkin-content {
+    gap: 28px;
+  }
+
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .checkin-form,
+  .checkin-info {
+    padding: 24px 0;
+  }
+
+  .month-selector {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .calendar-day {
+    min-height: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .checkin-container {
+    padding: 18px 14px;
+  }
+
+  .calendar-day {
+    min-height: 64px;
+  }
+}
+
+@media (min-width: 1025px) {
+  .stats-row :deep(.el-col) {
+    margin-bottom: 0;
+  }
 }
 </style>
 

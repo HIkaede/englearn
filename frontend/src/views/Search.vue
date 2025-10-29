@@ -10,13 +10,13 @@
           placeholder="输入单词或释义..."
           size="large"
           clearable
-          @keyup.enter="handleSearch"
+          @keyup.enter="triggerSearch"
         >
           <template #prefix>
             <el-icon><Search /></el-icon>
           </template>
           <template #append>
-            <el-button @click="handleSearch" :loading="searching">搜索</el-button>
+            <el-button @click="triggerSearch" :loading="searching">搜索</el-button>
           </template>
         </el-input>
       </el-card>
@@ -52,7 +52,7 @@
       </el-card>
 
       <!-- 单词详情对话框 -->
-      <el-dialog v-model="showDetailDialog" :title="selectedWord?.word" width="600px">
+  <el-dialog v-model="showDetailDialog" :title="selectedWord?.word" :width="dialogWidth">
         <div v-if="selectedWord" class="word-detail">
           <div class="detail-pronunciation">
             <span v-if="selectedWord.pronunciation_us">美 [{{ selectedWord.pronunciation_us }}]</span>
@@ -87,7 +87,7 @@
             v-for="(word, index) in hotWords"
             :key="index"
             class="hot-word-tag"
-            @click="searchQuery = word; handleSearch()"
+            @click="selectHotWord(word)"
           >
             {{ word }}
           </el-tag>
@@ -98,7 +98,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { searchAPI } from '@/api/search'
 import { ElMessage } from 'element-plus'
 
@@ -110,11 +110,17 @@ const pageSize = ref(10)
 const total = ref(0)
 const showDetailDialog = ref(false)
 const selectedWord = ref(null)
+const isMobile = ref(false)
+const dialogWidth = computed(() => (isMobile.value ? '92%' : '600px'))
 
 const hotWords = ref([
   'abandon', 'ability', 'achieve', 'advantage', 'beautiful',
   'challenge', 'develop', 'environment', 'knowledge', 'opportunity'
 ])
+
+const updateIsMobile = () => {
+  isMobile.value = window.innerWidth <= 768
+}
 
 const handleSearch = async () => {
   if (!searchQuery.value.trim()) {
@@ -138,6 +144,16 @@ const handleSearch = async () => {
   }
 }
 
+const triggerSearch = () => {
+  currentPage.value = 1
+  handleSearch()
+}
+
+const selectHotWord = (word) => {
+  searchQuery.value = word
+  triggerSearch()
+}
+
 const handlePageChange = () => {
   handleSearch()
 }
@@ -159,151 +175,216 @@ const showWordDetail = async (word) => {
   
   showDetailDialog.value = true
 }
+
+onMounted(() => {
+  updateIsMobile()
+  window.addEventListener('resize', updateIsMobile)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', updateIsMobile)
+})
 </script>
 
 <style scoped>
 .search-container {
   min-height: 100vh;
-  background: #f5f7fa;
-  padding: 20px;
+  background: linear-gradient(155deg, rgba(102, 126, 234, 0.08), rgba(118, 75, 162, 0.08));
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
 }
 
 .back-btn {
-  margin-bottom: 20px;
+  align-self: flex-start;
+  margin-bottom: 24px;
 }
 
 .search-content {
-  max-width: 900px;
+  width: min(100%, 960px);
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.search-card,
+.results-card,
+.hot-card {
+  border-radius: var(--card-radius);
+  border: none;
+  box-shadow: 0 22px 48px rgba(102, 126, 234, 0.12);
 }
 
 .search-card {
-  margin-bottom: 20px;
   text-align: center;
+  padding-bottom: 12px;
 }
 
 .search-card h2 {
-  margin-bottom: 30px;
-  color: #333;
-}
-
-.results-card {
-  margin-bottom: 20px;
+  margin-bottom: 24px;
+  color: #1f2937;
+  font-size: clamp(24px, 4vw, 30px);
 }
 
 .results-list {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 18px;
 }
 
 .word-item {
-  padding: 20px;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
+  padding: 22px;
+  border-radius: 16px;
   cursor: pointer;
-  transition: all 0.3s;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 0 0 1px rgba(102, 126, 234, 0.08);
 }
 
 .word-item:hover {
-  border-color: #409EFF;
-  background: #f5f7fa;
-  transform: translateX(5px);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(102, 126, 234, 0.16);
 }
 
 .word-header {
   display: flex;
   align-items: center;
-  gap: 15px;
-  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
 .word-header h3 {
   margin: 0;
-  color: #333;
-  font-size: 24px;
+  color: #1f2937;
+  font-size: 22px;
 }
 
 .pronunciation {
-  color: #666;
-  margin-bottom: 10px;
+  color: #64748b;
+  margin-bottom: 8px;
 }
 
 .definition {
-  color: #333;
+  color: #334155;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 .word-detail {
-  padding: 10px 0;
+  padding: 6px 0;
 }
 
 .detail-pronunciation {
   text-align: center;
-  color: #666;
-  margin-bottom: 20px;
+  color: #64748b;
+  margin-bottom: 18px;
   font-size: 16px;
 }
 
 .detail-definition {
-  margin-bottom: 30px;
+  margin-bottom: 24px;
 }
 
 .detail-definition p {
-  font-size: 18px;
-  color: #333;
-  margin-top: 15px;
-  line-height: 1.6;
+  font-size: 17px;
+  color: #1f2937;
+  margin-top: 14px;
+  line-height: 1.7;
+}
+
+.detail-examples {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .detail-examples h4 {
-  margin-bottom: 15px;
-  color: #333;
+  margin-bottom: 6px;
+  color: #1f2937;
 }
 
 .example-item {
-  background: #f9f9f9;
-  padding: 15px;
-  border-radius: 8px;
-  margin-bottom: 15px;
+  background: rgba(102, 126, 234, 0.08);
+  padding: 16px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .example-en {
-  font-size: 16px;
-  color: #333;
-  margin-bottom: 10px;
+  font-size: 15px;
+  color: #1f2937;
+  font-weight: 500;
 }
 
 .example-cn {
   font-size: 14px;
-  color: #666;
-  margin-bottom: 5px;
+  color: #475569;
 }
 
 .example-source {
   font-size: 12px;
-  color: #999;
+  color: #94a3b8;
   font-style: italic;
-}
-
-.hot-card {
-  margin-bottom: 20px;
 }
 
 .hot-words {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
 
 .hot-word-tag {
   cursor: pointer;
-  transition: transform 0.2s;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(102, 126, 234, 0.12);
+  border: 1px solid rgba(102, 126, 234, 0.2);
 }
 
 .hot-word-tag:hover {
-  transform: scale(1.1);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(102, 126, 234, 0.12);
+}
+
+@media (max-width: 900px) {
+  .search-container {
+    padding: 24px 20px;
+  }
+
+  .word-item {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .search-container {
+    padding: 20px 18px;
+  }
+
+  .word-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .definition {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-container {
+    padding: 18px 14px;
+  }
+
+  .word-item {
+    padding: 18px;
+    border-radius: 14px;
+  }
 }
 </style>
 

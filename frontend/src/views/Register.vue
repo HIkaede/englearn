@@ -140,48 +140,69 @@ const handleRegister = async () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 32px 16px;
+  background: linear-gradient(140deg, rgba(102, 126, 234, 0.92) 0%, rgba(118, 75, 162, 0.88) 100%);
 }
 
 .register-box {
-  background: white;
-  padding: 40px;
-  border-radius: 10px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-  width: 400px;
+  width: min(100%, 460px);
+  background: rgba(255, 255, 255, 0.98);
+  padding: 40px 44px;
+  border-radius: 22px;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .title {
   text-align: center;
-  font-size: 28px;
-  color: #667eea;
-  margin-bottom: 10px;
+  font-size: 30px;
+  color: var(--brand-primary);
 }
 
 .subtitle {
   text-align: center;
-  color: #666;
-  margin-bottom: 30px;
+  color: #64748b;
+  margin-bottom: 4px;
 }
 
 .register-form {
-  margin-top: 30px;
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .footer {
   text-align: center;
-  margin-top: 20px;
-  color: #666;
+  color: #475569;
 }
 
 .footer a {
-  color: #667eea;
+  color: var(--brand-primary);
   text-decoration: none;
-  margin-left: 5px;
+  margin-left: 6px;
+  font-weight: 600;
 }
 
 .footer a:hover {
   text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .register-container {
+    padding: 24px 12px;
+  }
+
+  .register-box {
+    padding: 32px 28px;
+    border-radius: 18px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
 }
 </style>
 

@@ -272,37 +272,79 @@ onMounted(() => {
 <style scoped>
 .profile-container {
   min-height: 100vh;
-  background: #f5f7fa;
-  padding: 20px;
+  background: linear-gradient(160deg, rgba(102, 126, 234, 0.08), rgba(118, 75, 162, 0.08));
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
 }
 
 .back-btn {
-  margin-bottom: 20px;
+  align-self: flex-start;
+  margin-bottom: 24px;
 }
 
 .profile-content {
-  max-width: 800px;
+  width: min(100%, 960px);
   margin: 0 auto;
+  display: grid;
+  gap: 24px;
 }
 
-.info-card, .settings-card, .stats-card, .password-card {
-  margin-bottom: 20px;
+.info-card,
+.settings-card,
+.stats-card,
+.password-card {
+  border-radius: var(--card-radius);
+  border: none;
+  box-shadow: 0 18px 40px rgba(102, 126, 234, 0.12);
 }
 
 .profile-info {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 30px;
+  gap: 28px;
+  padding-top: 12px;
 }
 
 .profile-form {
-  width: 100%;
-  max-width: 500px;
+  width: min(100%, 520px);
+}
+
+.settings-card :deep(.el-form-item__content) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .stats-card :deep(.el-statistic) {
   text-align: center;
+  padding: 12px 0;
+}
+
+@media (max-width: 900px) {
+  .profile-container {
+    padding: 24px 18px;
+  }
+
+  .profile-content {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-container {
+    padding: 20px 16px;
+  }
+
+  .profile-content {
+    gap: 18px;
+  }
+
+  .settings-card :deep(.el-form-item__content) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 </style>
 
