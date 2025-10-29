@@ -1,0 +1,283 @@
+[
+  {
+    "word": "extraordinary",
+    "pronunciation_us": "ɪkˈstrɔːrdəneri",
+    "pronunciation_uk": "ɪkˈstrɔːdnri",
+    "part_of_speech": "adj.",
+    "definition": "非凡的；特别的；离奇的",
+    "difficulty": 6,
+    "examples": [
+      {
+        "sentence_en": "She has extraordinary talent in music.",
+        "sentence_cn": "她在音乐方面有非凡的才能。"
+      }
+    ]
+  },
+  {
+    "word": "fundamental",
+    "pronunciation_us": "ˌfʌndəˈmentl",
+    "pronunciation_uk": "ˌfʌndəˈmentl",
+    "part_of_speech": "adj.",
+    "definition": "基本的；根本的；重要的",
+    "difficulty": 6,
+    "examples": [
+      {
+        "sentence_en": "Reading is a fundamental skill.",
+        "sentence_cn": "阅读是一项基本技能。"
+      }
+    ]
+  },
+  {
+    "word": "significant",
+    "pronunciation_us": "sɪɡˈnɪfɪkənt",
+    "pronunciation_uk": "sɪɡˈnɪfɪkənt",
+    "part_of_speech": "adj.",
+    "definition": "重大的；有意义的；显著的",
+    "difficulty": 6,
+    "examples": [
+      {
+        "sentence_en": "This is a significant discovery.",
+        "sentence_cn": "这是一个重大发现。"
+      }
+    ]
+  },
+  {
+    "word": "accommodate",
+    "pronunciation_us": "əˈkɑːmədeɪt",
+    "pronunciation_uk": "əˈkɒmədeɪt",
+    "part_of_speech": "v.",
+    "definition": "容纳；为...提供住宿；适应",
+    "difficulty": 7,
+    "examples": [
+      {
+        "sentence_en": "The hotel can accommodate 500 guests.",
+        "sentence_cn": "这家酒店可以容纳500位客人。"
+      }
+    ]
+  },
+  {
+    "word": "acknowledge",
+    "pronunciation_us": "əkˈnɑːlɪdʒ",
+    "pronunciation_uk": "əkˈnɒlɪdʒ",
+    "part_of_speech": "v.",
+    "definition": "承认；感谢；告知收到",
+    "difficulty": 6,
+    "examples": [
+      {
+        "sentence_en": "He acknowledged his mistake.",
+        "sentence_cn": "他承认了自己的错误。"
+      }
+    ]
+  },
+  {
+    "word": "adequate",
+    "pronunciation_us": "ˈædɪkwət",
+    "pronunciation_uk": "ˈædɪkwət",
+    "part_of_speech": "adj.",
+    "definition": "足够的；适当的；胜任的",
+    "difficulty": 6,
+    "examples": [
+      {
+        "sentence_en": "We need adequate time to prepare.",
+        "sentence_cn": "我们需要足够的时间来准备。"
+      }
+    ]
+  },
+  {
+    "word": "architecture",
+    "pronunciation_us": "ˈɑːrkɪtektʃər",
+    "pronunciation_uk": "ˈɑːkɪtektʃə",
+    "part_of_speech": "n.",
+    "definition": "建筑学；建筑风格；结构",
+    "difficulty": 6,
+    "examples": [
+      {
+        "sentence_en": "I'm studying ancient Chinese architecture.",
+        "sentence_cn": "我正在研究中国古代建筑。"
+      }
+    ]
+  },
+  {
+    "word": "civilization",
+    "pronunciation_us": "ˌsɪvələˈzeɪʃn",
+    "pronunciation_uk": "ˌsɪvəlaɪˈzeɪʃn",
+    "part_of_speech": "n.",
+    "definition": "文明；文化",
+    "difficulty": 6,
+    "examples": [
+      {
+        "sentence_en": "Ancient Egyptian civilization was very advanced.",
+        "sentence_cn": "古埃及文明非常先进。"
+      }
+    ]
+  },
+  {
+    "word": "consequence",
+    "pronunciation_us": "ˈkɑːnsɪkwens",
+    "pronunciation_uk": "ˈkɒnsɪkwəns",
+    "part_of_speech": "n.",
+    "definition": "结果；后果；重要性",
+    "difficulty": 6,
+    "examples": [
+      {
+        "sentence_en": "You must face the consequences of your actions.",
+        "sentence_cn": "你必须面对你行为的后果。"
+      }
+    ]
+  },
+  {
+    "word": "contemporary",
+    "pronunciation_us": "kənˈtempəreri",
+    "pronunciation_uk": "kənˈtemprəri",
+    "part_of_speech": "adj./n.",
+    "definition": "当代的；同时代的；同时代的人",
+    "difficulty": 7,
+    "examples": [
+      {
+        "sentence_en": "This is a museum of contemporary art.",
+        "sentence_cn": "这是一座当代艺术博物馆。"
+      }
+    ]
+  },
+  {
+    "word": "enthusiastic",
+    "pronunciation_us": "ɪnˌθuːziˈæstɪk",
+    "pronunciation_uk": "ɪnˌθjuːziˈæstɪk",
+    "part_of_speech": "adj.",
+    "definition": "热情的；热心的；热衷的",
+    "difficulty": 6,
+    "examples": [
+      {
+        "sentence_en": "She's very enthusiastic about her new job.",
+        "sentence_cn": "她对新工作非常热情。"
+      }
+    ]
+  },
+  {
+    "word": "facilitate",
+    "pronunciation_us": "fəˈsɪlɪteɪt",
+    "pronunciation_uk": "fəˈsɪlɪteɪt",
+    "part_of_speech": "v.",
+    "definition": "促进；使便利；帮助",
+    "difficulty": 7,
+    "examples": [
+      {
+        "sentence_en": "Technology can facilitate communication.",
+        "sentence_cn": "技术可以促进交流。"
+      }
+    ]
+  },
+  {
+    "word": "hypothesis",
+    "pronunciation_us": "haɪˈpɑːθəsɪs",
+    "pronunciation_uk": "haɪˈpɒθəsɪs",
+    "part_of_speech": "n.",
+    "definition": "假设；假说",
+    "difficulty": 7,
+    "examples": [
+      {
+        "sentence_en": "Scientists tested the hypothesis in the lab.",
+        "sentence_cn": "科学家在实验室测试了这个假说。"
+      }
+    ]
+  },
+  {
+    "word": "implement",
+    "pronunciation_us": "ˈɪmplɪment",
+    "pronunciation_uk": "ˈɪmplɪment",
+    "part_of_speech": "v./n.",
+    "definition": "实施；执行；工具",
+    "difficulty": 6,
+    "examples": [
+      {
+        "sentence_en": "We need to implement these changes immediately.",
+        "sentence_cn": "我们需要立即实施这些改变。"
+      }
+    ]
+  },
+  {
+    "word": "phenomenon",
+    "pronunciation_us": "fəˈnɑːmɪnən",
+    "pronunciation_uk": "fəˈnɒmɪnən",
+    "part_of_speech": "n.",
+    "definition": "现象；杰出的人或事",
+    "difficulty": 7,
+    "examples": [
+      {
+        "sentence_en": "Global warming is a serious phenomenon.",
+        "sentence_cn": "全球变暖是一个严重的现象。"
+      }
+    ]
+  },
+  {
+    "word": "perspective",
+    "pronunciation_us": "pərˈspektɪv",
+    "pronunciation_uk": "pəˈspektɪv",
+    "part_of_speech": "n.",
+    "definition": "观点；角度；透视法",
+    "difficulty": 6,
+    "examples": [
+      {
+        "sentence_en": "We need to look at this from a different perspective.",
+        "sentence_cn": "我们需要从不同角度看这个问题。"
+      }
+    ]
+  },
+  {
+    "word": "preliminary",
+    "pronunciation_us": "prɪˈlɪmɪneri",
+    "pronunciation_uk": "prɪˈlɪmɪnəri",
+    "part_of_speech": "adj./n.",
+    "definition": "初步的；预备的；初步行动",
+    "difficulty": 7,
+    "examples": [
+      {
+        "sentence_en": "This is just a preliminary report.",
+        "sentence_cn": "这只是一份初步报告。"
+      }
+    ]
+  },
+  {
+    "word": "sophisticated",
+    "pronunciation_us": "səˈfɪstɪkeɪtɪd",
+    "pronunciation_uk": "səˈfɪstɪkeɪtɪd",
+    "part_of_speech": "adj.",
+    "definition": "复杂的；精密的；老练的",
+    "difficulty": 7,
+    "examples": [
+      {
+        "sentence_en": "This is a very sophisticated system.",
+        "sentence_cn": "这是一个非常精密的系统。"
+      }
+    ]
+  },
+  {
+    "word": "substantial",
+    "pronunciation_us": "səbˈstænʃl",
+    "pronunciation_uk": "səbˈstænʃl",
+    "part_of_speech": "adj.",
+    "definition": "大量的；实质的；坚固的",
+    "difficulty": 6,
+    "examples": [
+      {
+        "sentence_en": "We have made substantial progress.",
+        "sentence_cn": "我们取得了重大进展。"
+      }
+    ]
+  },
+  {
+    "word": "comprehensive",
+    "pronunciation_us": "ˌkɑːmprɪˈhensɪv",
+    "pronunciation_uk": "ˌkɒmprɪˈhensɪv",
+    "part_of_speech": "adj.",
+    "definition": "全面的；综合的；广泛的",
+    "difficulty": 6,
+    "examples": [
+      {
+        "sentence_en": "We need a comprehensive plan.",
+        "sentence_cn": "我们需要一个全面的计划。"
+      }
+    ]
+  }
+]
+
