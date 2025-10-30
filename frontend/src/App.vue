@@ -1,10 +1,20 @@
 <template>
   <div id="app">
-    <router-view />
+    <AppNavbar v-if="showNavbar" />
+    <main class="app-main" :class="{ 'is-auth': !showNavbar }">
+      <router-view />
+    </main>
   </div>
 </template>
 
 <script setup>
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import AppNavbar from '@/components/AppNavbar.vue'
+
+const route = useRoute()
+
+const showNavbar = computed(() => !route.meta?.hideNavbar)
 </script>
 
 <style>
@@ -50,6 +60,17 @@ a {
   min-height: 100vh;
 }
 
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: 12px;
+}
+
+.app-main.is-auth {
+  padding: 0;
+}
+
 .el-message {
   left: auto !important;
   right: 24px;
@@ -84,6 +105,10 @@ a {
   :global(.el-message) {
     right: 16px;
     top: 16px;
+  }
+
+  .app-main {
+    padding-top: 8px;
   }
 }
 
