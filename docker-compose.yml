@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  englearn:
+    build: .
+    ports:
+      - "80:80"
+    environment:
+      - SECRET_KEY=${SECRET_KEY:-dev-secret-key-change-in-production}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:-jwt-secret-key-change-in-production}
+      - FLASK_ENV=${FLASK_ENV:-production}
+      - DATABASE_URL=${DATABASE_URL:-sqlite:////app/database/englearn.db}
+    volumes:
+      - ./database:/app/database
+    restart: unless-stopped

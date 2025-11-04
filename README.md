@@ -14,3 +14,46 @@
 - 单词速查
 - 锁屏背单词
 - OCR 划词取词与实景翻译
+
+## Docker 部署
+
+### 前置要求
+- Docker
+- Docker Compose
+
+### 部署步骤
+1. 克隆项目：
+   ```bash
+   git clone https://github.com/HIkaede/englearn.git
+   cd englearn
+   ```
+
+2. 复制环境变量文件：
+   ```bash
+   cp .env.example .env
+   ```
+
+3. 编辑 `.env` 文件，设置你的密钥：
+   ```bash
+   SECRET_KEY=your-super-secret-key-here
+   JWT_SECRET_KEY=your-jwt-secret-key-here
+   FLASK_ENV=production
+   DATABASE_URL=sqlite:////app/database/englearn.db
+   ```
+
+4. 构建并启动服务：
+   ```bash
+   docker-compose up --build
+   ```
+
+5. 访问应用：
+   打开浏览器访问 `http://localhost`
+
+### 数据持久化
+数据库文件存储在 `./database` 目录中，通过 Docker volume 持久化。
+
+### 环境变量
+- `SECRET_KEY`: Flask 应用密钥
+- `JWT_SECRET_KEY`: JWT 令牌密钥
+- `FLASK_ENV`: 环境配置 (development/production)
+- `DATABASE_URL`: 数据库连接字符串
