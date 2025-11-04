@@ -260,87 +260,44 @@ DATABASE_URL=mysql+pymysql://englearn_user:your_password@localhost/englearn
 
 ## Docker 部署
 
-### Dockerfile - 后端
+项目根目录已经提供 Docker 化所需的文件：
 
-创建 `backend/Dockerfile`:
-```dockerfile
-FROM python:3.9-slim
+- `backend/Dockerfile`：基于 `python:3.11-slim` 的后端镜像，默认运行 `python run.py`
+- `frontend/Dockerfile`：使用多阶段构建的前端镜像，Nginx 提供静态资源并反向代理 `/api`
+- `frontend/nginx.conf`：SPA 的路由回退与后端代理配置
+- `docker-compose.yml`：编排前后端服务，内置 `backend_data` 卷确保 SQLite 数据库持久化
+- `docker/dev.env`：示例环境变量文件，可直接修改或拷贝为生产配置
 
-WORKDIR /app
+### 一键启动（开发/测试）
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY . .
-
-EXPOSE 5000
-
-CMD ["gunicorn", "-c", "gunicorn_config.py", "run:app"]
-```
-
-### Dockerfile - 前端
-
-创建 `frontend/Dockerfile`:
-```dockerfile
-FROM node:14 as build
-
-WORKDIR /app
-
-COPY package*.json ./
-RUN npm install
-
-COPY . .
-RUN npm run build
-
-FROM nginx:alpine
-COPY --from=build /app/dist /usr/share/nginx/html
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-EXPOSE 80
-```
-
-### Docker Compose
-
-创建 `docker-compose.yml`:
-```yaml
-version: '3.8'
-
-services:
-  backend:
-    build: ./backend
-    ports:
-      - "5000:5000"
-    environment:
-      - DATABASE_URL=postgresql://englearn_user:password@db:5432/englearn
-    depends_on:
-      - db
-    volumes:
-      - ./backend:/app
-
-  frontend:
-    build: ./frontend
-    ports:
-      - "80:80"
-    depends_on:
-      - backend
-
-  db:
-    image: postgres:13
-    environment:
-      - POSTGRES_DB=englearn
-      - POSTGRES_USER=englearn_user
-      - POSTGRES_PASSWORD=password
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-
-volumes:
-  postgres_data:
-```
-
-启动服务：
 ```bash
-docker-compose up -d
+docker compose up --build
 ```
+
+- 前端：<http://localhost:8080>
+- 后端 API：通过前端容器代理暴露为 <http://localhost:8080/api/...>
+- 直接访问后端：<http://localhost:5000>
+
+首次启动时会在命名卷 `backend_data` 中创建 `englearn.db`，容器销毁后数据仍会保留。
+
+### 常用操作
+
+- **自定义密钥**：复制并编辑 `docker/dev.env` → `docker/.env`，`docker-compose.yml` 会优先读取后者。
+- **查看容器日志**：`docker compose logs -f backend` / `docker compose logs -f frontend`
+- **停止服务**：`docker compose down`（保留数据卷），如需连同数据删除请追加 `--volumes`
+
+### 生产部署建议
+
+1. 创建专用环境文件 `docker/prod.env`，设置更强的 `SECRET_KEY`、`JWT_SECRET_KEY` 等。
+2. 使用反向代理（如 Traefik/Nginx）在宿主机终止 HTTPS，并转发到 `frontend` 容器。
+3. 通过 `docker compose -f docker-compose.yml --env-file docker/prod.env up -d` 启动。
+4. 定期备份 `backend_data` 卷，示例：
+   ```bash
+   docker run --rm \
+     -v englearn_backend_data:/data \
+     -v "$PWD"/backup:/backup \
+     alpine tar czf /backup/englearn-db-$(date +%Y%m%d).tar.gz -C /data .
+   ```
 
 ## SSL/HTTPS 配置
 
