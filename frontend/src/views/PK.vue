@@ -241,6 +241,39 @@ const userAnswers = ref([])
 const leaderboard = ref([])
 const pollTimer = ref(null)
 
+const shuffleArray = (input) => {
+  const array = [...input]
+  for (let i = array.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[array[i], array[j]] = [array[j], array[i]]
+  }
+  return array
+}
+
+const buildOptionSet = (word, wordList) => {
+  const definition = word.definition || '暂无释义'
+  const pool = wordList
+    .filter((item) => item.id !== word.id && item.definition)
+    .map((item) => item.definition)
+
+  const uniquePool = [...new Set(pool)]
+  const distractors = shuffleArray(uniquePool).slice(0, 3)
+
+  while (distractors.length < 3) {
+    distractors.push(`选项 ${String.fromCharCode(65 + distractors.length)}`)
+  }
+
+  return shuffleArray([definition, ...distractors])
+}
+
+const createOptionSets = (wordList) => {
+  const sets = {}
+  wordList.forEach((word) => {
+    sets[word.id] = buildOptionSet(word, wordList)
+  })
+  return sets
+}
+
 const currentWord = computed(() => words.value[currentQuestionIndex.value])
 const totalQuestions = computed(() => words.value.length)
 const progressPercentage = computed(() => {
@@ -338,8 +371,7 @@ const matchTips = computed(() => {
 const options = computed(() => {
   if (!currentWord.value) return []
   if (!optionSets.value[currentWord.value.id]) {
-    const base = [currentWord.value.definition, '干扰选项 A', '干扰选项 B', '干扰选项 C']
-    optionSets.value[currentWord.value.id] = base.sort(() => Math.random() - 0.5)
+    optionSets.value[currentWord.value.id] = buildOptionSet(currentWord.value, words.value)
   }
   return optionSets.value[currentWord.value.id]
 })
@@ -399,7 +431,7 @@ const loadMatchWords = async () => {
   try {
     const response = await pkAPI.getMatchWords(currentMatch.value.id)
     words.value = response.words
-    optionSets.value = {}
+    optionSets.value = createOptionSets(response.words)
     currentQuestionIndex.value = 0
     selectedOption.value = null
     userAnswers.value = []
