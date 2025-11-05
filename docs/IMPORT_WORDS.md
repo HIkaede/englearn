@@ -2,6 +2,14 @@
 
 ## 快速开始
 
+在使用 Docker 部署的环境中，可以将自定义的 `words_*.csv` / `words_*.json` 文件放到项目根目录下的 `words/` 文件夹，然后执行：
+
+```bash
+sudo docker compose exec backend python import_words.py csv words/words_custom.csv
+```
+
+容器会将 `words/` 文件夹自动挂载到 `/app/words`，因此路径前缀始终为 `words/`。
+
 ### 方法一：使用导入工具（推荐）
 
 #### 1. 创建示例文件

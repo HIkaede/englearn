@@ -25,6 +25,16 @@
 
 ## 🚀 快速导入
 
+### Docker 环境快速导入
+
+如果后端通过 `docker compose` 运行，只需把文件放到项目根目录的 `words/` 文件夹（容器内路径为 `/app/words`），然后执行：
+
+```bash
+sudo docker compose exec backend python import_words.py csv words/words_basic.csv
+```
+
+> JSON 格式同理，将命令中的 `csv` 换成 `json` 并指定文件名即可。
+
 ### 第一步：确保后端已启动
 
 ```bash
