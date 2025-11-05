@@ -281,11 +281,11 @@ const progressPercentage = computed(() => {
   return Math.min(100, Math.round(((currentQuestionIndex.value + 1) / totalQuestions.value) * 100))
 })
 
-const challengerScore = computed(() => userAnswers.value.filter((a) => a.is_correct && a.is_challenger).length)
-const opponentScore = computed(() => userAnswers.value.filter((a) => a.is_correct && !a.is_challenger).length)
+const challengerScore = ref(0)
+const opponentScore = ref(0)
 const answeredQuestions = computed(() => userAnswers.value.length)
 
-const isWinner = computed(() => currentMatch.value?.winner_id === currentMatch.value?.challenger_id)
+const isWinner = computed(() => currentMatch.value?.winner_id === userStore.user?.id)
 const topPlayerName = computed(() => leaderboard.value?.[0]?.nickname || '—')
 
 const matchStatus = computed(() => currentMatch.value?.status || 'idle')
@@ -479,6 +479,12 @@ const finishMatch = async () => {
   try {
     const response = await pkAPI.finishMatch(currentMatch.value.id)
     currentMatch.value = response.match
+    challengerScore.value = response.challenger_score
+    opponentScore.value = response.opponent_score
+    // 更新用户胜场数
+    if (currentMatch.value.winner_id === userStore.user?.id) {
+      userStore.user.total_pk_wins += 1
+    }
   } catch (error) {
     ElMessage.error('结束对战失败')
   }
@@ -499,6 +505,8 @@ const resetMatch = () => {
   currentQuestionIndex.value = 0
   selectedOption.value = null
   userAnswers.value = []
+  challengerScore.value = 0
+  opponentScore.value = 0
 }
 
 const loadLeaderboard = async () => {
